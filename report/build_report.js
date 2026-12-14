@@ -5,8 +5,11 @@ const fs = require("fs");
 const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType,
-  AlignmentType, HeadingLevel, BorderStyle, LevelFormat, ShadingType, VerticalAlign, PageNumber, Footer,
+  AlignmentType, HeadingLevel, BorderStyle, LevelFormat, ShadingType, VerticalAlign, PageNumber, Footer, LineRuleType,
 } = require("docx");
+// exact line heights (twips), so the layout does not depend on the font's own line spacing
+// (맑은 고딕 has a much taller line than other fonts and would push the report over 10 pages)
+const EX = (twips) => ({ line: twips, lineRule: LineRuleType.EXACT });
 
 const HERE = __dirname;
 const RES = path.join(HERE, "..", "results");
@@ -33,12 +36,12 @@ function runs(text, opt = {}) {
   return out;
 }
 
-const P = (text, o = {}) => new Paragraph({ children: runs(text, o), spacing: { after: o.after ?? 80, line: o.line ?? 276 },
+const P = (text, o = {}) => new Paragraph({ children: runs(text, o), spacing: { after: o.after ?? 80, ...EX(o.line ?? 300) },
   alignment: o.align || AlignmentType.JUSTIFIED, keepNext: o.keepNext });
 const H1 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_1, children: runs(t, { size: 28, run: { bold: true } }) });
 const H2 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: runs(t, { size: 23, run: { bold: true } }) });
-const BUL = (t) => new Paragraph({ numbering: { reference: "bul", level: 0 }, children: runs(t), spacing: { after: 40, line: 276 }, alignment: AlignmentType.JUSTIFIED });
-const CAP = (t) => new Paragraph({ children: runs(t, { size: SMALL }), alignment: AlignmentType.CENTER, spacing: { before: 40, after: 140 } });
+const BUL = (t) => new Paragraph({ numbering: { reference: "bul", level: 0 }, children: runs(t), spacing: { after: 30, ...EX(300) }, alignment: AlignmentType.JUSTIFIED });
+const CAP = (t) => new Paragraph({ children: runs(t, { size: SMALL }), alignment: AlignmentType.CENTER, spacing: { before: 40, after: 140, ...EX(250) } });
 // labelled paragraph: 예측 / 결과 / 해석
 const L = (label, text) => P(`**${label}.** ${text}`);
 
@@ -78,7 +81,7 @@ function cell(text, width, o = {}) {
     margins: { top: 30, bottom: 30, left: 70, right: 70 },
     shading: o.head ? { fill: "EEF2F7", type: ShadingType.CLEAR, color: "auto" } : undefined,
     borders: { top: o.top ? border : none, bottom: o.bottom ? border : none, left: none, right: none },
-    children: [new Paragraph({ alignment: o.align || AlignmentType.CENTER, spacing: { after: 0, line: 240 },
+    children: [new Paragraph({ alignment: o.align || AlignmentType.CENTER, spacing: { after: 0, ...EX(Math.round((o.size || TINY) * 10 + 60)) },
       children: runs(String(text), { size: o.size || TINY, run: o.head ? { bold: true } : {} }) })],
   });
 }

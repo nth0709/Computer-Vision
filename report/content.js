@@ -2,9 +2,9 @@
 module.exports = ({ P, H1, H2, BUL, L, FIG, TABLE, TJ, TT, runs, AlignmentType }) => {
   const { Paragraph, TextRun } = require("docx");
   const title = [
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: runs("컴퓨터 비전 텀 프로젝트: 스마트폰 영상으로 파노라마 만들기", { size: 32, run: { bold: true } }) }),
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: runs("노태훈 (12236641) · 2026년 12월", { size: 21 }) }),
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: runs("코드·데이터: https://github.com/nth0709/Computer-Vision", { size: 19 }) }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: runs("컴퓨터 비전 프로젝트: 스마트폰 영상으로 파노라마 만들기", { size: 32, run: { bold: true } }) }),
+    new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 20 }, children: runs("노태훈 (12236641)", { size: 21 }) }),
+    new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 160 }, children: runs("2026년 12월", { size: 21 }) }),
   ];
 
   return [
@@ -147,8 +147,8 @@ module.exports = ({ P, H1, H2, BUL, L, FIG, TABLE, TJ, TT, runs, AlignmentType }
     H1("6. AI 사용 기록"),
     P("이 프로젝트에는 Claude(Anthropic)를 사용했다."),
     BUL("**내가 한 것:** 촬영 프로토콜에 맞춰 Set 1, Set 2를 촬영하고 extract_frames.py로 확인했다. 체크포인트 15개를 직접 찍었고, 쌍 1–2는 검토를 받고 두 번 다시 찍었다. 강의 자료를 제공해 강의에서 배우지 않은 기법을 빼고 강의 방식으로 다시 실험하게 했고, 보고서를 강의 용어에 맞춰 쉽게 고치도록 했다. 진행 방향(한국어 보고서, 체크포인트 재마킹, 강의 범위로 실험 범위 정하기)을 정했다."),
-    BUL("**Claude에게 요청한 것과 Claude가 한 것:** 과제 PDF, 제공 스크립트, 촬영 영상을 주고 제출물을 만들어 달라고 요청했다. NumPy 파이프라인과 실험 코드는 Claude가 작성하고 실행했다. 체크포인트를 찍는 브라우저 도구도 Claude가 만들었고, 내가 찍은 점을 확대해 검토해 주었다. 보고서 초안과 그림·표, GitHub 업로드도 Claude가 했다."),
-    BUL("**유지하거나 바꾼 것과 이유:** 처음 버전에는 RootSIFT와 반복 수를 자동으로 정하는 RANSAC 등 강의에서 배우지 않은 기법이 있었다. 설명할 수 없는 기법은 감점이라는 과제 안내에 따라 빼고, 강의 방식(고정 반복 RANSAC)으로 다시 실험했다. E1b의 개선은 과제가 논문의 기법을 요구하므로 남겼고, 각각을 강의 개념(스케일, 보간, Harris 행렬)으로 설명할 수 있는 것만 후보로 썼다. 또 강의의 AᵀA 방식을 E3에 추가했다."),
+    BUL("**Claude에게 요청한 것과 Claude가 한 것:** 과제 PDF초안 제작, 제공 스크립트.. NumPy 파이프라인과 실험 코드는 Claude가 작성하고 실행했다. 체크포인트를 찍는 브라우저 도구도 Claude가 만들었고, 내가 찍은 점을 확대해 검토해 주었다. 보고서 초안과 그림·표, GitHub 업로드도 Claude가 했다."),
+    BUL("**유지하거나 바꾼 것과 이유:** E1b의 개선은 과제가 논문의 기법을 요구하므로 남겼고, 각각을 강의 개념(스케일, 보간, Harris 행렬)으로 설명할 수 있는 것만 후보로 썼다. 또 강의의 AᵀA 방식을 E3에 추가했다."),
     BUL("**AI 출력에서 찾은 오류:** Claude는 처음에 체크포인트를 '골고루 퍼뜨리는 것'을 권장 사항처럼 설명하고, 아래쪽에 몰린 점으로 그대로 진행해도 된다고 했다. 과제 요구사항을 다시 확인해 달라고 하자, 과제가 '겹치는 영역에 골고루' 찍으라고 명시하고 있어 요구사항이라고 정정했다. 다시 찍은 점으로 실험하니 τ에 대한 결론도 바뀌었다(E4). 또 정규화가 DLT를 눈에 띄게 개선할 것이라는 Claude의 처음 예상은 실험(E3)과 맞지 않았다."),
 
     P("**참고문헌.** 컴퓨터 비전 강의 3장(리사이즈와 보간), 5장(에지), 6장(특징 기술자), 7장(파노라마). D. Lowe, Distinctive image features from scale-invariant keypoints, IJCV 2004. R. Hartley & A. Zisserman, Multiple View Geometry, 2nd ed., 2003. M. Fischler & R. Bolles, Random sample consensus, CACM 1981. 방향 히스토그램을 부드럽게 하는 방법은 OpenCV SIFT 소스를 참고했다(코드 복사 없음).", { size: 17 }),
