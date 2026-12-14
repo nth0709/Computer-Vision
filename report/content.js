@@ -4,7 +4,8 @@ module.exports = ({ P, H1, H2, BUL, L, FIG, TABLE, TJ, TT, runs, AlignmentType }
   const title = [
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: runs("컴퓨터 비전 프로젝트: 스마트폰 영상으로 파노라마 만들기", { size: 32, run: { bold: true } }) }),
     new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 20 }, children: runs("노태훈 (12236641)", { size: 21 }) }),
-    new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 160 }, children: runs("2026년 12월", { size: 21 }) }),
+    new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 20 }, children: runs("2026년 12월", { size: 21 }) }),
+    new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 160 }, children: runs("코드·데이터(GitHub): https://github.com/nth0709/Computer-Vision", { size: 19 }) }),
   ];
 
   return [
