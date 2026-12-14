@@ -1,0 +1,5 @@
+frames,reference,ref_index,canvas_h,canvas_w,canvas_mpx,stretch_first,stretch_last,stretch_max,rendered_scale
+set1_frames,first,0,4852,8982,43.58066,1.0,23.74916,23.74916,0.44534
+set1_frames,middle,1,1195,3322,3.96979,1.5346,1.77127,1.77127,1.0
+set1_every30,first,0,49692,130132,6466.51934,1.0,436.02199,2384.35761,0.03074
+set1_every30,middle,6,1371,3979,5.45521,2.23285,1.86916,2.23285,1.0

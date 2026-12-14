@@ -1,0 +1,120 @@
+{
+ "rows": [
+  {
+   "frame": 0,
+   "warp": "forward",
+   "interp": "nearest",
+   "holes": 548756,
+   "holes_pct": 38.77348,
+   "footprint_px": 1415287,
+   "seconds": 0.16057
+  },
+  {
+   "frame": 0,
+   "warp": "inverse",
+   "interp": "nearest",
+   "holes": 0,
+   "holes_pct": 0.0,
+   "footprint_px": 1415287,
+   "seconds": 0.08817
+  },
+  {
+   "frame": 0,
+   "warp": "forward",
+   "interp": "bilinear",
+   "holes": 11043,
+   "holes_pct": 0.78027,
+   "footprint_px": 1415287,
+   "seconds": 0.26994
+  },
+  {
+   "frame": 0,
+   "warp": "inverse",
+   "interp": "bilinear",
+   "holes": 0,
+   "holes_pct": 0.0,
+   "footprint_px": 1415287,
+   "seconds": 0.25746,
+   "note": ""
+  },
+  {
+   "frame": 1,
+   "warp": "forward",
+   "interp": "nearest",
+   "holes": 0,
+   "holes_pct": 0.0,
+   "footprint_px": 921600,
+   "seconds": 0.10658
+  },
+  {
+   "frame": 1,
+   "warp": "inverse",
+   "interp": "nearest",
+   "holes": 0,
+   "holes_pct": 0.0,
+   "footprint_px": 921600,
+   "seconds": 0.03571
+  },
+  {
+   "frame": 1,
+   "warp": "forward",
+   "interp": "bilinear",
+   "holes": 0,
+   "holes_pct": 0.0,
+   "footprint_px": 921600,
+   "seconds": 0.19952
+  },
+  {
+   "frame": 1,
+   "warp": "inverse",
+   "interp": "bilinear",
+   "holes": 0,
+   "holes_pct": 0.0,
+   "footprint_px": 921600,
+   "seconds": 0.09772,
+   "note": ""
+  },
+  {
+   "frame": 2,
+   "warp": "forward",
+   "interp": "nearest",
+   "holes": 765218,
+   "holes_pct": 46.91305,
+   "footprint_px": 1631141,
+   "seconds": 0.16242
+  },
+  {
+   "frame": 2,
+   "warp": "inverse",
+   "interp": "nearest",
+   "holes": 0,
+   "holes_pct": 0.0,
+   "footprint_px": 1631141,
+   "seconds": 0.08966
+  },
+  {
+   "frame": 2,
+   "warp": "forward",
+   "interp": "bilinear",
+   "holes": 80452,
+   "holes_pct": 4.93225,
+   "footprint_px": 1631141,
+   "seconds": 0.28794
+  },
+  {
+   "frame": 2,
+   "warp": "inverse",
+   "interp": "bilinear",
+   "holes": 0,
+   "holes_pct": 0.0,
+   "footprint_px": 1631141,
+   "seconds": 0.26362,
+   "note": ""
+  }
+ ],
+ "canvas": [
+  1195,
+  3322
+ ],
+ "reference": 1
+}

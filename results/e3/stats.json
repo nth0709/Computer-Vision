@@ -1,0 +1,121 @@
+{
+ "rows": [
+  {
+   "pair": "0-1",
+   "inliers": 306,
+   "cond_A_normalized": 4.51033,
+   "cond_A_raw": 6303024.99358,
+   "col_norms_raw": [
+    14611.1,
+    7166.0,
+    17.5,
+    14611.1,
+    7166.0,
+    17.5,
+    8882034.6,
+    4729534.1,
+    9793.5
+   ],
+   "4pt_norm_mean": 5.76424,
+   "4pt_norm_std": 0.84267,
+   "4pt_raw_mean": 5.76424,
+   "4pt_raw_std": 0.84267,
+   "refit_norm_mean": 5.64248,
+   "refit_norm_std": 0.71037,
+   "refit_raw_mean": 5.64431,
+   "refit_raw_std": 0.71051,
+   "refit_norm_f32_mean": 5.64248,
+   "refit_norm_f32_std": 0.71037,
+   "refit_raw_f32_mean": 5.64431,
+   "refit_raw_f32_std": 0.71051
+  },
+  {
+   "pair": "1-2",
+   "inliers": 170,
+   "cond_A_normalized": 3.92039,
+   "cond_A_raw": 12055012.37641,
+   "col_norms_raw": [
+    12549.3,
+    6612.5,
+    13.0,
+    12549.3,
+    6612.5,
+    13.0,
+    8763454.3,
+    4659149.4,
+    8765.1
+   ],
+   "4pt_norm_mean": 6.93775,
+   "4pt_norm_std": 1.29633,
+   "4pt_raw_mean": 6.93775,
+   "4pt_raw_std": 1.29633,
+   "refit_norm_mean": 6.82736,
+   "refit_norm_std": 1.22823,
+   "refit_raw_mean": 6.75887,
+   "refit_raw_std": 1.22572,
+   "refit_norm_f32_mean": 6.82736,
+   "refit_norm_f32_std": 1.22823,
+   "refit_raw_f32_mean": 6.75888,
+   "refit_raw_f32_std": 1.22573
+  }
+ ],
+ "scale_test": [
+  {
+   "scale": 1,
+   "normalized": true,
+   "cond_A": 5.85073,
+   "cp_error_f64": 5.92065,
+   "cp_error_f32": 5.92066,
+   "cp_error_eig_f64": 5.92065,
+   "cp_error_eig_f32": 5.92066
+  },
+  {
+   "scale": 1,
+   "normalized": false,
+   "cond_A": 5927453.2624,
+   "cp_error_f64": 5.91451,
+   "cp_error_f32": 5.91453,
+   "cp_error_eig_f64": 5.91456,
+   "cp_error_eig_f32": 5.91159
+  },
+  {
+   "scale": 3,
+   "normalized": true,
+   "cond_A": 5.85073,
+   "cp_error_f64": 5.92065,
+   "cp_error_f32": 5.92066,
+   "cp_error_eig_f64": 5.92065,
+   "cp_error_eig_f32": 5.92066
+  },
+  {
+   "scale": 3,
+   "normalized": false,
+   "cond_A": 53346725.44077,
+   "cp_error_f64": 5.91451,
+   "cp_error_f32": 5.91444,
+   "cp_error_eig_f64": 5.91338,
+   "cp_error_eig_f32": 5.914
+  },
+  {
+   "scale": 6,
+   "normalized": true,
+   "cond_A": 5.85073,
+   "cp_error_f64": 5.92065,
+   "cp_error_f32": 5.92066,
+   "cp_error_eig_f64": 5.92065,
+   "cp_error_eig_f32": 5.92066
+  },
+  {
+   "scale": 6,
+   "normalized": false,
+   "cond_A": 213386769.06803,
+   "cp_error_f64": 5.91451,
+   "cp_error_f32": 5.91453,
+   "cp_error_eig_f64": 5.95457,
+   "cp_error_eig_f32": 6.01091
+  }
+ ],
+ "provisional_checkpoints": false,
+ "runs": 10,
+ "note": "error = mean distance (px) between H(x) and the marked x' over the 5 check points; mean/std over 10 RANSAC seeds"
+}

@@ -1,0 +1,92 @@
+{
+ "rows": [
+  {
+   "frames": "set1_frames",
+   "reference": "first",
+   "ref_index": 0,
+   "canvas_h": 4852,
+   "canvas_w": 8982,
+   "canvas_mpx": 43.58066,
+   "stretch_first": 1.0,
+   "stretch_last": 23.74916,
+   "stretch_max": 23.74916,
+   "stretch_all": [
+    1.0,
+    1.558,
+    23.749
+   ],
+   "rendered_scale": 0.44534
+  },
+  {
+   "frames": "set1_frames",
+   "reference": "middle",
+   "ref_index": 1,
+   "canvas_h": 1195,
+   "canvas_w": 3322,
+   "canvas_mpx": 3.96979,
+   "stretch_first": 1.5346,
+   "stretch_last": 1.77127,
+   "stretch_max": 1.77127,
+   "stretch_all": [
+    1.535,
+    1.0,
+    1.771
+   ],
+   "rendered_scale": 1.0
+  },
+  {
+   "frames": "set1_every30",
+   "reference": "first",
+   "ref_index": 0,
+   "canvas_h": 49692,
+   "canvas_w": 130132,
+   "canvas_mpx": 6466.51934,
+   "stretch_first": 1.0,
+   "stretch_last": 436.02199,
+   "stretch_max": 2384.35761,
+   "stretch_all": [
+    1.0,
+    1.007,
+    1.049,
+    1.117,
+    1.244,
+    1.543,
+    2.223,
+    3.529,
+    6.002,
+    12.384,
+    41.023,
+    2384.358,
+    436.022
+   ],
+   "rendered_scale": 0.03074
+  },
+  {
+   "frames": "set1_every30",
+   "reference": "middle",
+   "ref_index": 6,
+   "canvas_h": 1371,
+   "canvas_w": 3979,
+   "canvas_mpx": 5.45521,
+   "stretch_first": 2.23285,
+   "stretch_last": 1.86916,
+   "stretch_max": 2.23285,
+   "stretch_all": [
+    2.233,
+    1.949,
+    1.549,
+    1.331,
+    1.176,
+    1.053,
+    1.0,
+    1.025,
+    1.1,
+    1.218,
+    1.399,
+    1.68,
+    1.869
+   ],
+   "rendered_scale": 1.0
+  }
+ ]
+}

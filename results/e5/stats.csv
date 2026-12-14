@@ -1,0 +1,13 @@
+frame,warp,interp,holes,holes_pct,footprint_px,seconds,note
+0,forward,nearest,548756,38.77348,1415287,0.16057,
+0,inverse,nearest,0,0.0,1415287,0.08817,
+0,forward,bilinear,11043,0.78027,1415287,0.26994,
+0,inverse,bilinear,0,0.0,1415287,0.25746,
+1,forward,nearest,0,0.0,921600,0.10658,
+1,inverse,nearest,0,0.0,921600,0.03571,
+1,forward,bilinear,0,0.0,921600,0.19952,
+1,inverse,bilinear,0,0.0,921600,0.09772,
+2,forward,nearest,765218,46.91305,1631141,0.16242,
+2,inverse,nearest,0,0.0,1631141,0.08966,
+2,forward,bilinear,80452,4.93225,1631141,0.28794,
+2,inverse,bilinear,0,0.0,1631141,0.26362,

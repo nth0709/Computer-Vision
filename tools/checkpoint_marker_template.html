@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>체크포인트 마킹 도구</title>
+<style>
+  :root { --bg:#f6f6f4; --fg:#1d1d1f; --mut:#6b6b70; --acc:#2a6fdb; --l:#e8743b; --ok:#19a979; --line:#d9d9d6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:14px 20px 8px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; border-bottom:1px solid var(--line); background:#fff; }
+  h1 { font-size:18px; margin:0; }
+  .tabs button { font:inherit; padding:6px 12px; margin-right:4px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .tabs button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .tabs button .c { font-size:12px; opacity:.8; margin-left:4px; }
+  #status { padding:10px 20px; font-size:15px; background:#fffbe6; border-bottom:1px solid var(--line); }
+  #status b { color:var(--acc); }
+  main { display:grid; grid-template-columns: 1fr 1fr; gap:10px; padding:10px 20px; }
+  .pane { position:relative; }
+  .pane .lab { font-size:13px; color:var(--mut); margin-bottom:4px; }
+  canvas.img { width:100%; height:auto; display:block; border:2px solid var(--line); border-radius:4px; cursor:crosshair; background:#000; }
+  canvas.img.active { border-color:var(--acc); }
+  canvas.img.dim { opacity:.55; cursor:default; }
+  #bottom { display:grid; grid-template-columns: 500px 1fr; gap:20px; padding:4px 20px 20px; }
+  #zoomBox { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px; }
+  #zoom { width:480px; height:480px; image-rendering:pixelated; cursor:crosshair; background:#222; display:block; }
+  #zoomBox .hint { font-size:13px; color:var(--mut); margin-top:6px; }
+  table { border-collapse:collapse; font-size:14px; width:100%; background:#fff; }
+  th, td { padding:5px 8px; border-bottom:1px solid var(--line); text-align:right; }
+  th:first-child, td:first-child { text-align:center; }
+  td button { font:inherit; font-size:12px; padding:2px 8px; cursor:pointer; }
+  .actions { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; }
+  .actions button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--acc); background:var(--acc); color:#fff; cursor:pointer; }
+  .actions button.sec { background:#fff; color:var(--acc); }
+  .actions button:disabled { opacity:.4; cursor:default; }
+  .tips { font-size:13px; color:var(--mut); line-height:1.6; margin-top:14px; }
+  .tips b { color:var(--fg); }
+</style>
+</head>
+<body>
+<header>
+  <h1>체크포인트 마킹</h1>
+  <div class="tabs" id="tabs"></div>
+</header>
+<div id="status"></div>
+<main>
+  <div class="pane"><div class="lab" id="labA"></div><canvas class="img" id="cA"></canvas></div>
+  <div class="pane"><div class="lab" id="labB"></div><canvas class="img" id="cB"></canvas></div>
+</main>
+<div id="bottom">
+  <div id="zoomBox">
+    <canvas id="zoom" width="480" height="480"></canvas>
+    <div class="hint" id="zoomHint">위 프레임을 클릭하면 여기에 8배 확대됩니다. 확대된 화면에서 정확한 픽셀을 클릭하세요.</div>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>#</th><th>x (왼쪽)</th><th>y (왼쪽)</th><th>x' (오른쪽)</th><th>y' (오른쪽)</th><th></th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="actions">
+      <button id="dl1">set1.json 저장</button>
+      <button id="dl2">set2.json 저장</button>
+      <button class="sec" id="cancel">진행 중인 점 취소 (Esc)</button>
+    </div>
+    <div class="tips">
+      <b>순서:</b> 왼쪽 프레임 클릭 → 확대 화면에서 정확히 클릭 → 오른쪽 프레임에서 같은 지점 클릭 → 확대 화면에서 정확히 클릭. 쌍마다 5개.<br>
+      <b>좋은 점:</b> 두 프레임 모두에 보이는 겹친 영역, 뾰족하고 하나뿐인 지점(모서리, 글자 끝, 창틀 꼭짓점), 위아래·좌우로 골고루.<br>
+      <b>피할 점:</b> 블라인드처럼 반복되는 무늬, 흰 벽 한가운데처럼 밋밋한 곳.<br>
+      찍은 점은 이 브라우저에 자동 저장되니 창을 닫아도 남아 있습니다. 다 찍은 뒤 두 JSON 파일을 저장해서 채팅에 올려주세요.
+    </div>
+  </div>
+</div>
+
+<script>
+const FRAMES = __FRAMES__;   // {"set1":[dataURL,...], "set2":[...]}
+const PAIRS = [];
+for (const s of ["set1","set2"]) for (let i=0;i<FRAMES[s].length-1;i++) PAIRS.push({set:s, a:i, b:i+1, key:`${i}-${i+1}`});
+const NEED = 5, HALF = 30, Z = 8;
+
+let data = {set1:{}, set2:{}};
+try { const s = localStorage.getItem("cv_checkpoints_v1"); if (s) data = JSON.parse(s); } catch(e) {}
+for (const p of PAIRS) if (!data[p.set][p.key]) data[p.set][p.key] = [];
+function persist(){ try { localStorage.setItem("cv_checkpoints_v1", JSON.stringify(data)); } catch(e) {} }
+
+const imgs = {};
+function loadImg(src){ return new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.src=src; }); }
+
+let cur = 0;           // pair index
+let step = "A";        // A: rough left, ZA: refine left, B: rough right, ZB: refine right
+let pend = null;       // {x,y} refined left point
+let zoomCtx = null;    // {side, im, x0, y0}
+const cA = document.getElementById("cA"), cB = document.getElementById("cB"), zc = document.getElementById("zoom");
+
+function pts(){ const p=PAIRS[cur]; return data[p.set][p.key]; }
+
+function drawFrame(cv, im, side){
+  cv.width = im.width; cv.height = im.height;
+  const g = cv.getContext("2d"); g.drawImage(im,0,0);
+  g.lineWidth = 3; g.font = "bold 28px sans-serif";
+  pts().forEach((q,k)=>{
+    const x = side==="A"? q[0]:q[2], y = side==="A"? q[1]:q[3];
+    g.strokeStyle="#ff2d2d"; g.fillStyle="#ff2d2d";
+    g.beginPath(); g.arc(x,y,10,0,7); g.stroke();
+    g.beginPath(); g.moveTo(x-16,y); g.lineTo(x-5,y); g.moveTo(x+5,y); g.lineTo(x+16,y); g.moveTo(x,y-16); g.lineTo(x,y-5); g.moveTo(x,y+5); g.lineTo(x,y+16); g.stroke();
+    g.fillText(String(k+1), x+14, y-12);
+  });
+  if (side==="A" && pend){ g.strokeStyle="#19e07a"; g.beginPath(); g.arc(pend.x,pend.y,12,0,7); g.stroke(); }
+}
+
+function render(){
+  const p = PAIRS[cur];
+  const A = imgs[p.set][p.a], B = imgs[p.set][p.b];
+  drawFrame(cA, A, "A"); drawFrame(cB, B, "B");
+  document.getElementById("labA").textContent = `${p.set.toUpperCase()} · frame_${String(p.a).padStart(3,"0")} (왼쪽 = frame i)`;
+  document.getElementById("labB").textContent = `${p.set.toUpperCase()} · frame_${String(p.b).padStart(3,"0")} (오른쪽 = frame i+1)`;
+  const n = pts().length, full = n >= NEED;
+  cA.classList.toggle("active", !full && step==="A"); cA.classList.toggle("dim", full || step==="B" || step==="ZB");
+  cB.classList.toggle("active", !full && step==="B"); cB.classList.toggle("dim", full || step==="A" || step==="ZA");
+  const st = document.getElementById("status");
+  if (full) st.innerHTML = `<b>${p.set.toUpperCase()} 쌍 ${p.key}: 5개 완료.</b> 위 탭에서 다음 쌍으로 넘어가세요. 수정하려면 아래 표에서 삭제 후 다시 찍으면 됩니다.`;
+  else st.innerHTML = `${p.set.toUpperCase()} 쌍 ${p.key} · 점 <b>${n+1}/5</b> · ` + ({
+    A:"<b>왼쪽</b> 프레임에서 고를 지점을 클릭하세요.",
+    ZA:"확대 화면에서 <b>왼쪽 프레임</b>의 정확한 픽셀을 클릭하세요.",
+    B:"<b>오른쪽</b> 프레임에서 <b>같은 지점</b>을 클릭하세요.",
+    ZB:"확대 화면에서 <b>오른쪽 프레임</b>의 정확한 픽셀을 클릭하세요."}[step]);
+  // table
+  const tb = document.getElementById("tbody"); tb.innerHTML = "";
+  pts().forEach((q,k)=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${k+1}</td><td>${q[0].toFixed(1)}</td><td>${q[1].toFixed(1)}</td><td>${q[2].toFixed(1)}</td><td>${q[3].toFixed(1)}</td><td><button data-k="${k}">삭제</button></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll("button").forEach(b=>b.onclick=()=>{ pts().splice(+b.dataset.k,1); persist(); render(); });
+  // tabs
+  const tabs = document.getElementById("tabs"); tabs.innerHTML = "";
+  PAIRS.forEach((pp,i)=>{
+    const b = document.createElement("button");
+    const c = data[pp.set][pp.key].length;
+    b.innerHTML = `${pp.set.toUpperCase()} ${pp.key}<span class="c">${c>=NEED?"✓":c+"/5"}</span>`;
+    if (i===cur) b.className="on";
+    b.onclick=()=>{ cur=i; resetStep(); };
+    tabs.appendChild(b);
+  });
+  ["set1","set2"].forEach(s=>{
+    const done = PAIRS.filter(q=>q.set===s).every(q=>data[s][q.key].length>=NEED);
+    document.getElementById(s==="set1"?"dl1":"dl2").disabled = !done;
+  });
+  if (!zoomCtx){ const g=zc.getContext("2d"); g.fillStyle="#222"; g.fillRect(0,0,480,480); }
+}
+
+function resetStep(){ step="A"; pend=null; zoomCtx=null; document.getElementById("zoomHint").textContent="위 프레임을 클릭하면 여기에 8배 확대됩니다. 확대된 화면에서 정확한 픽셀을 클릭하세요."; render(); }
+
+function canvasXY(cv, ev){
+  const r = cv.getBoundingClientRect();
+  // canvas pixel (x, y) covers [x, x+1); pixel centres at integer coordinates
+  return { x: (ev.clientX - r.left - cv.clientLeft) * cv.width / cv.clientWidth - 0.5, y: (ev.clientY - r.top - cv.clientTop) * cv.height / cv.clientHeight - 0.5 };
+}
+
+function showZoom(side, im, x, y){
+  const x0 = Math.round(Math.min(Math.max(x - HALF, 0), im.width - 2*HALF));
+  const y0 = Math.round(Math.min(Math.max(y - HALF, 0), im.height - 2*HALF));
+  zoomCtx = {side, im, x0, y0};
+  const g = zc.getContext("2d"); g.imageSmoothingEnabled = false;
+  g.drawImage(im, x0, y0, 2*HALF, 2*HALF, 0, 0, 480, 480);
+  g.strokeStyle="rgba(255,255,0,.35)"; g.lineWidth=1;
+  g.beginPath(); g.moveTo(240,0); g.lineTo(240,480); g.moveTo(0,240); g.lineTo(480,240); g.stroke();
+  document.getElementById("zoomHint").textContent = `${side==="A"?"왼쪽":"오른쪽"} 프레임 확대 (8배). 정확한 지점을 클릭하세요.`;
+}
+
+cA.onclick = ev => {
+  if (pts().length>=NEED || step!=="A") return;
+  const p = canvasXY(cA, ev); const P = PAIRS[cur];
+  showZoom("A", imgs[P.set][P.a], p.x, p.y); step="ZA"; render();
+};
+cB.onclick = ev => {
+  if (pts().length>=NEED || step!=="B") return;
+  const p = canvasXY(cB, ev); const P = PAIRS[cur];
+  showZoom("B", imgs[P.set][P.b], p.x, p.y); step="ZB"; render();
+};
+zc.onclick = ev => {
+  if (!zoomCtx || (step!=="ZA" && step!=="ZB")) return;
+  const r = zc.getBoundingClientRect();
+  const zx = (ev.clientX - r.left) * 480 / r.width, zy = (ev.clientY - r.top) * 480 / r.height;
+  const x = zoomCtx.x0 + zx / Z - 0.5, y = zoomCtx.y0 + zy / Z - 0.5;
+  if (step==="ZA"){ pend={x,y}; step="B"; }
+  else { pts().push([+pend.x.toFixed(1), +pend.y.toFixed(1), +x.toFixed(1), +y.toFixed(1)]); persist(); pend=null; step="A"; }
+  zoomCtx=null; render();
+  document.getElementById("zoomHint").textContent = step==="B" ? "이제 오른쪽 프레임에서 같은 지점을 클릭하세요." : "다음 점: 왼쪽 프레임을 클릭하세요.";
+};
+document.getElementById("cancel").onclick = resetStep;
+document.addEventListener("keydown", e=>{ if (e.key==="Escape") resetStep(); });
+
+function download(s){
+  const blob = new Blob([JSON.stringify(data[s], null, 1)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${s}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+document.getElementById("dl1").onclick = ()=>download("set1");
+document.getElementById("dl2").onclick = ()=>download("set2");
+
+(async()=>{
+  for (const s of ["set1","set2"]) imgs[s] = await Promise.all(FRAMES[s].map(loadImg));
+  render();
+})();
+</script>
+</body>
+</html>

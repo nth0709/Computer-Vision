@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "detector": "harris",
+   "pair": "adjacent 0-1",
+   "kp_a": 584,
+   "kp_b": 671,
+   "matches": 204,
+   "correct": 78,
+   "precision": 0.38235
+  },
+  {
+   "detector": "harris",
+   "pair": "adjacent 1-2",
+   "kp_a": 671,
+   "kp_b": 703,
+   "matches": 193,
+   "correct": 40,
+   "precision": 0.20725
+  },
+  {
+   "detector": "harris",
+   "pair": "downscaled 1.5x",
+   "kp_a": 671,
+   "kp_b": 515,
+   "matches": 144,
+   "correct": 83,
+   "precision": 0.57639
+  },
+  {
+   "detector": "harris",
+   "pair": "downscaled 2.0x",
+   "kp_a": 671,
+   "kp_b": 411,
+   "matches": 69,
+   "correct": 18,
+   "precision": 0.26087
+  },
+  {
+   "detector": "harris",
+   "pair": "downscaled 3.0x",
+   "kp_a": 671,
+   "kp_b": 271,
+   "matches": 65,
+   "correct": 1,
+   "precision": 0.01538
+  },
+  {
+   "detector": "sift",
+   "pair": "adjacent 0-1",
+   "kp_a": 5635,
+   "kp_b": 4677,
+   "matches": 1154,
+   "correct": 243,
+   "precision": 0.21057
+  },
+  {
+   "detector": "sift",
+   "pair": "adjacent 1-2",
+   "kp_a": 4677,
+   "kp_b": 5949,
+   "matches": 900,
+   "correct": 165,
+   "precision": 0.18333
+  },
+  {
+   "detector": "sift",
+   "pair": "downscaled 1.5x",
+   "kp_a": 4677,
+   "kp_b": 3287,
+   "matches": 2288,
+   "correct": 1810,
+   "precision": 0.79108
+  },
+  {
+   "detector": "sift",
+   "pair": "downscaled 2.0x",
+   "kp_a": 4677,
+   "kp_b": 2581,
+   "matches": 2070,
+   "correct": 1717,
+   "precision": 0.82947
+  },
+  {
+   "detector": "sift",
+   "pair": "downscaled 3.0x",
+   "kp_a": 4677,
+   "kp_b": 1302,
+   "matches": 1362,
+   "correct": 881,
+   "precision": 0.64684
+  }
+ ],
+ "note": "ratio 0.8; adjacent pairs scored against an OpenCV reference homography at 3 px, downscaled pairs with test_pairs.py (2 px)"
+}

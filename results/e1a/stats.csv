@@ -1,0 +1,11 @@
+detector,pair,kp_a,kp_b,matches,correct,precision
+harris,adjacent 0-1,584,671,204,78,0.38235
+harris,adjacent 1-2,671,703,193,40,0.20725
+harris,downscaled 1.5x,671,515,144,83,0.57639
+harris,downscaled 2.0x,671,411,69,18,0.26087
+harris,downscaled 3.0x,671,271,65,1,0.01538
+sift,adjacent 0-1,5635,4677,1154,243,0.21057
+sift,adjacent 1-2,4677,5949,900,165,0.18333
+sift,downscaled 1.5x,4677,3287,2288,1810,0.79108
+sift,downscaled 2.0x,4677,2581,2070,1717,0.82947
+sift,downscaled 3.0x,4677,1302,1362,881,0.64684

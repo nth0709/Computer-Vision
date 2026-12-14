@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "ratio": "off",
+   "pair": "0-1",
+   "matches": 5635,
+   "inliers": 119,
+   "inlier_ratio": 0.02112,
+   "correct_vs_reference": 464,
+   "iterations_needed_p99": 23154398,
+   "enough_with_500": false,
+   "checkpoint_error_px": 17.68398
+  },
+  {
+   "ratio": "off",
+   "pair": "1-2",
+   "matches": 4677,
+   "inliers": 57,
+   "inlier_ratio": 0.01219,
+   "correct_vs_reference": 331,
+   "iterations_needed_p99": 208744835,
+   "enough_with_500": false,
+   "checkpoint_error_px": 838.3128
+  },
+  {
+   "ratio": 0.6,
+   "pair": "0-1",
+   "matches": 429,
+   "inliers": 243,
+   "inlier_ratio": 0.56643,
+   "correct_vs_reference": 229,
+   "iterations_needed_p99": 43,
+   "enough_with_500": true,
+   "checkpoint_error_px": 6.28779
+  },
+  {
+   "ratio": 0.6,
+   "pair": "1-2",
+   "matches": 319,
+   "inliers": 127,
+   "inlier_ratio": 0.39812,
+   "correct_vs_reference": 125,
+   "iterations_needed_p99": 182,
+   "enough_with_500": true,
+   "checkpoint_error_px": 6.51091
+  },
+  {
+   "ratio": 0.75,
+   "pair": "0-1",
+   "matches": 879,
+   "inliers": 319,
+   "inlier_ratio": 0.36291,
+   "correct_vs_reference": 317,
+   "iterations_needed_p99": 264,
+   "enough_with_500": true,
+   "checkpoint_error_px": 5.68383
+  },
+  {
+   "ratio": 0.75,
+   "pair": "1-2",
+   "matches": 684,
+   "inliers": 177,
+   "inlier_ratio": 0.25877,
+   "correct_vs_reference": 178,
+   "iterations_needed_p99": 1025,
+   "enough_with_500": false,
+   "checkpoint_error_px": 8.77913
+  },
+  {
+   "ratio": 0.9,
+   "pair": "0-1",
+   "matches": 2240,
+   "inliers": 244,
+   "inlier_ratio": 0.10893,
+   "correct_vs_reference": 401,
+   "iterations_needed_p99": 32708,
+   "enough_with_500": false,
+   "checkpoint_error_px": 9.07828
+  },
+  {
+   "ratio": 0.9,
+   "pair": "1-2",
+   "matches": 1662,
+   "inliers": 194,
+   "inlier_ratio": 0.11673,
+   "correct_vs_reference": 257,
+   "iterations_needed_p99": 24805,
+   "enough_with_500": false,
+   "checkpoint_error_px": 9.32281
+  }
+ ],
+ "provisional_checkpoints": false
+}
